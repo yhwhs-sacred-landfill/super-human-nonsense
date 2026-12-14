@@ -27,3 +27,7 @@ clean:
 
 enterprise-organizations:
 	gh api --hostname github.com graphql --paginate -f query='query($$endCursor: String) { enterprise(slug: "root") { organizations(first: 100, after: $$endCursor) { nodes { login } pageInfo { hasNextPage endCursor } } } }' --jq '.data.enterprise.organizations.nodes[].login'
+
+
+.PHONY: db
+db: ; @cat -- README.md
